@@ -316,7 +316,7 @@ export const storeController = {
                 const tiendaInfo = documentosTienda[0]; // Obtenemos los datos de la tienda del primer documento del grupo
 
                 // Filtramos los emails para evitar enviar a "SIN EMAIL"
-                const correosDestino = [tiendaInfo.EMAIL, 'itperu@metasperu.com'].filter(email => email && email !== 'SIN EMAIL');
+                const correosDestino = [tiendaInfo.EMAIL, 'itperu@metasperu.com','johnnygermano@metasperu.com','paulodosreis@metasperu.com','carlosmoron@metasperu.com'].filter(email => email && email !== 'SIN EMAIL');
 
                 await emailService.pushToEmailQueue({
                     email: correosDestino,
