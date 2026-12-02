@@ -18,9 +18,9 @@ export function createApp() {
   app.disable('x-powered-by');
   app.use(helmet());
   app.use(cors({
-    origin: (origin, callback) => callback(null, true), // Permite cualquier origen
-    credentials: true
+    origin: '*', // Permite cualquier origen
   }));
+  
   app.use(origins.protect);
   app.use(cookieParser());
   app.use(express.json({ limit: '16kb' }));
