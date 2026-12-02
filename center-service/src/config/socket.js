@@ -281,6 +281,15 @@ export const initSocket = (server) => {
             }
         });
 
+        socket.on('py_response_informe_venta_general', (data) => {
+            console.log('py_response_informe_venta_general', data?.serie, Array.isArray(data?.data) ? data.data.length + ' filas' : 'sin data');
+
+            // Si hay un destinatario real (dashboard), reenviar en vivo
+            if (data?.enviar_a) {
+                io.to(data.enviar_a).emit('response_informe_venta_general', data);
+            }
+        });
+
         socket.on('py_response_informe_rendimiento', (data) => {
             console.log('py_response_informe_rendimiento', data?.serie, Array.isArray(data?.data) ? data.data.length + ' filas' : 'sin data');
 

@@ -25,6 +25,24 @@ export const reportsController = {
         } catch (error) {
             res.status(500).json({ message: 'Error en envio de señal', error });
         }
+    },
+    infGeneral: async (req, res) => {
+        const { socket_id, fecha_desde, fecha_hasta } = req.query;
+        try {
+            console.log('Emitir señal de informe general', req.query);
+        
+            getIO().to('grupo_tiendas').emit('py_request_informe_general', {
+                pedido_por: socket_id,
+                fecha_desde,
+                fecha_hasta
+            });
+
+            res.json({
+                message: 'Se emitio señal de informe general'
+            });
+        } catch (error) {
+            res.status(500).json({ message: 'Error en envio de señal', error });
+        }
     }
 
 }

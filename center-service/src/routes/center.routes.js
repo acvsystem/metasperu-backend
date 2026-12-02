@@ -239,6 +239,7 @@ router.delete('/api/maintenance/:resource/:id', verifyToken, maintenanceControll
 
 // --- RUTAS INFORMES
 router.get('/api/reports/informe-rendimiento', verifyToken, reportsController.infRendimiento);
+router.get('/api/reports/informe-general', verifyToken, reportsController.infGeneral);
 
 // ---- RUTAS NOTIFICACIONES
 router.post('/api/sunat-notification', storeController.callNotificationSunat);
