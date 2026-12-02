@@ -2,12 +2,10 @@ import 'dotenv/config';
 import express from 'express';
 import { createServer } from 'node:http';
 import cookieParser from 'cookie-parser';
-import cors from 'cors';
 import helmet from 'helmet';
 import { rateLimit, ipKeyGenerator } from 'express-rate-limit';
 import { createHash } from 'node:crypto';
 import { isProcessEntrypoint } from '../../shared/process-entrypoint.mjs';
-import { origins } from './config/security.js';
 import routes from './routes/auth.routes.js';
 
 export function createApp() {
@@ -17,12 +15,6 @@ export function createApp() {
   app.set('trust proxy', hops);
   app.disable('x-powered-by');
   app.use(helmet());
-  app.use(cors({
-    origin: (origin, callback) => callback(null, true),
-    credentials: true
-  }));
-
- // app.use(origins.protect);
   app.use(cookieParser());
   app.use(express.json({ limit: '16kb' }));
   app.use(express.urlencoded({ extended: false, limit: '16kb' }));
