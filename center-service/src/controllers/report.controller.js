@@ -45,11 +45,11 @@ export const reportsController = {
         }
     },
     infGWPs: async (req, res) => {
-        const { socket_id, fecha_desde, fecha_hasta } = req.query;
+        const { socket_id, fecha_desde, fecha_hasta, serie } = req.query;
         try {
             console.log('Emitir señal de informe gwp', req.query);
 
-            getIO().to('grupo_tiendas').emit('py_request_informe_gwp', {
+            getIO().to(serie).emit('py_request_informe_gwp', {
                 pedido_por: socket_id,
                 fecha_desde,
                 fecha_hasta
