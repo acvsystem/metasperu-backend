@@ -240,6 +240,7 @@ router.delete('/api/maintenance/:resource/:id', verifyToken, maintenanceControll
 // --- RUTAS INFORMES
 router.get('/api/reports/informe-rendimiento', verifyToken, reportsController.infRendimiento);
 router.get('/api/reports/informe-general', verifyToken, reportsController.infGeneral);
+router.get('/api/reports/informe-gwp', verifyToken, reportsController.infGWPs);
 
 // ---- RUTAS NOTIFICACIONES
 router.post('/api/sunat-notification', storeController.callNotificationSunat);

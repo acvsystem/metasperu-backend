@@ -290,6 +290,15 @@ export const initSocket = (server) => {
             }
         });
 
+        socket.on('py_response_informe_venta_gwp', (data) => {
+            console.log('py_response_informe_venta_gwp', data?.serie, Array.isArray(data?.data) ? data.data.length + ' filas' : 'sin data');
+
+            // Si hay un destinatario real (dashboard), reenviar en vivo
+            if (data?.enviar_a) {
+                io.to(data.enviar_a).emit('response_informe_venta_gwp', data);
+            }
+        });
+
         socket.on('py_response_informe_rendimiento', (data) => {
             console.log('py_response_informe_rendimiento', data?.serie, Array.isArray(data?.data) ? data.data.length + ' filas' : 'sin data');
 
@@ -312,6 +321,7 @@ export const initSocket = (server) => {
                 tryFinalizarSiCompleto();
             }
         });
+
 
         socket.on('disconnect', async (reason) => {
             // Verificamos si el socket que cayó era una tienda identificada
