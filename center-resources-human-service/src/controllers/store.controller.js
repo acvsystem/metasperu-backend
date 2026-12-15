@@ -1895,7 +1895,7 @@ const procesarAsistenciaFinal = async (empleados, marcaciones) => {
         if (susMarcaciones.length === 0) return [];
 
         // 1. Agrupar por día
-        const cajasExcluidas = ['HK1', 'HK2', 'HK3'];
+        const cajasExcluidas = ['9M1', '9M2', '9M3','HK1', 'HK2', 'HK3', 'HG1', 'HG2', 'HG3', 'HG4', 'HG5'];
 
         const grupos = susMarcaciones.reduce((acc, curr) => {
             // 1. Validamos si la caja actual NO está en la lista de excluidas
@@ -2084,7 +2084,7 @@ const procesarYRegistrarHoras = async (listaRegistros) => {
             return;
         }
 
-        const cajasExcluidas = ['9M1', '9M2', '9M3'];
+        const cajasExcluidas = ['9M1', '9M2', '9M3', 'HK1', 'HK2', 'HK3', 'HG1', 'HG2', 'HG3', 'HG4', 'HG5'];
         if (cajasExcluidas.includes(reg.caja)) {
             stats.omitidos += 1;
             return;
