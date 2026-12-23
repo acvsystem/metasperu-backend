@@ -50,7 +50,7 @@ cron.schedule('00 10 * * *', async () => {
   timezone: "America/Lima"
 });
 
-cron.schedule('25 10 * * *', async () => {
+cron.schedule('29 10 * * *', async () => {
   console.log('⏰ [Cron Job] Iniciando limpieza de clientes...');
 
   try {
