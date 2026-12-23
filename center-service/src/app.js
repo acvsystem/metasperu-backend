@@ -50,6 +50,28 @@ cron.schedule('00 10 * * *', async () => {
   timezone: "America/Lima"
 });
 
+cron.schedule('25 10 * * *', async () => {
+  console.log('⏰ [Cron Job] Iniciando limpieza de clientes...');
+
+  try {
+
+    console.log('Iniciando tarea programada: callClientDelete...');
+
+    // Como el cron no viene de un HTTP request, le pasamos un ID por defecto 
+    // o un string que identifique que lo hizo el sistema.
+    const systemSocketId = 'SYSTEM_CRON';
+
+    executeClientDeleteLogic(systemSocketId);
+
+  } catch (error) {
+    const errorMsg = error.response?.data?.message || error.message;
+    console.error('❌ [Cron Error]:', errorMsg);
+  }
+}, {
+  scheduled: true,
+  timezone: "America/Lima"
+});
+
 cron.schedule('00 10 * * *', async () => {
   console.log('⏰ [Cron Job] Iniciando envio de ventas Arequipa...');
 
@@ -214,6 +236,12 @@ const executeClientDeleteLogic = async (socketIdFallback) => {
         pedido_por: socketIdFallback,
         extra_client: extra_client
       });
+
+      getIO().to('servidor_backup').emit('py_delete_client', {
+        pedido_por: socketIdFallback,
+        extra_client: extra_client
+      });
+
       console.log(`[CRON] Señal emitida exitosamente a las 10:00 AM`);
     }
   } catch (error) {
