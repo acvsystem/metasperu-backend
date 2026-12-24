@@ -209,9 +209,7 @@ cron.schedule('0 9,12,15,18,21 * * *', async () => {
   timezone: "America/Lima" // Mantiene tu zona horaria de Perú
 });
 
-cron.schedule('20 8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23 * * *', async () => {
-  console.log('⏰ [Cron Job] Iniciando verificacion SUNAT...');
-
+cron.schedule('*/15 8-23 * * *', async () => {
   try {
     console.log('Iniciando tarea programada: verificacion SUNAT...');
     executeVerificationSunat();
@@ -222,7 +220,7 @@ cron.schedule('20 8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23 * * *', async ()
   }
 }, {
   scheduled: true,
-  timezone: "America/Lima" // Mantiene tu zona horaria de Perú
+  timezone: 'America/Lima'
 });
 
 const executeClientDeleteLogic = async (socketIdFallback) => {
